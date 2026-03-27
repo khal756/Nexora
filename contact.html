@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html">
+    <img src="assets/images/logo.png" class="nav-logo">
+  </a>
+
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<section class="contact-section">
+
+  <h2>Let’s Work Together</h2>
+
+  <div class="contact-container">
+
+    <!-- LEFT: FORM -->
+    <form action="https://formspree.io/f/xlgorbwy" method="POST" target="_blank" id="contact-form">
+
+      <input type="text" name="name" placeholder="Your Name" required>
+
+      <input 
+        type="email" 
+        name="email" 
+        placeholder="Your Email" 
+        required
+        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+      >
+
+      <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+
+      <p id="email-error" style="color:red; display:none;">Enter a valid email</p>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+    <!-- RIGHT: INFO -->
+    <div class="contact-info">
+
+      <h3>Contact Information</h3>
+
+      <p>Email:</p>
+      <p style="color:cyan;">nexora.nia@gmail.com</p>
+
+      <p>WhatsApp:</p>
+      <a href="https://wa.me/254798470617" target="_blank" class="whatsapp-btn">
+        Chat on WhatsApp
+      </a>
+
+      <p style="margin-top:20px; color:#aaa;">
+        We usually respond within a few hours. Let’s build something powerful together.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer class="footer">
+  <p>© 2026 Nexora</p>
+</footer>
+
+<!-- JS VALIDATION -->
+<script>
+const form = document.getElementById("contact-form");
+const emailInput = document.querySelector("input[name='email']");
+const error = document.getElementById("email-error");
+
+form.addEventListener("submit", function(e) {
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!validEmail.test(emailInput.value)) {
+    e.preventDefault();
+    error.style.display = "block";
+  } else {
+    error.style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>
