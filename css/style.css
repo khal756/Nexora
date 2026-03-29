@@ -5,22 +5,34 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Inter', Arial, sans-serif;
-  background: #1e1e2f; /* professional dark navy */
+
+  /* 🌌 BACKGROUND IMAGE + OVERLAY */
+  background:
+    linear-gradient(rgba(10,10,20,0.75), rgba(10,10,20,0.75)),
+    url('/assets/images/back.jpeg');
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
   color: #fff;
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* 2. Navbar - Small Height, Big White Logo */
+/* 2. Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 60px; 
+  height: 60px;
   padding: 0 50px;
-  background: rgba(30, 30, 47, 0.95); 
+
+  /* Transparent glass navbar */
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid #333;
+
+  border-bottom: 1px solid rgba(255,255,255,0.1);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -30,7 +42,7 @@ body {
   height: 55px;
   width: auto;
   object-fit: contain;
-  filter: brightness(0) invert(1); 
+  filter: brightness(0) invert(1);
   transition: transform 0.3s ease;
 }
 
@@ -57,14 +69,13 @@ body {
 
 .navbar a:hover {
   color: #00d4ff;
-  text-shadow: 0 0 8px #00d4ff;
+  text-shadow: 0 0 10px #00d4ff;
 }
 
-/* 3. Hero Section (Home Page) */
+/* 3. Hero Section */
 .hero {
   text-align: center;
   padding: 120px 20px;
-  background: radial-gradient(circle at center, #2a2a3d 0%, #1e1e2f 100%);
 }
 
 .hero-logo-text {
@@ -75,14 +86,11 @@ body {
   margin-bottom: 10px;
   font-family: 'Orbitron', sans-serif;
 
-  /* Gradient text */
   background: linear-gradient(to bottom, #00d4ff, #ff6f61);
 
-  /* Standard fallback */
   background-clip: text;
   color: transparent;
 
-  /* WebKit specific */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
@@ -100,19 +108,17 @@ body {
   font-size: 18px;
   max-width: 600px;
   margin: 0 auto 50px;
-  font-family: 'Inter', sans-serif;
 }
 
-/* 4. Common Section Styling (For Services/About/Projects) */
+/* 4. Sections */
 section {
   padding: 80px 20px;
   text-align: center;
   max-width: 1100px;
   margin: auto;
-  background: linear-gradient(180deg, #2a2a3d 0%, #1e1e2f 100%);
 }
 
-/* 5. Cards (For Services & Projects Pages) */
+/* 5. Cards (Glass Effect) */
 .cards {
   display: flex;
   justify-content: center;
@@ -122,11 +128,12 @@ section {
 }
 
 .card {
-  background: #272739;
+  background: rgba(20, 20, 30, 0.85);
+  backdrop-filter: blur(10px);
   padding: 30px;
   border-radius: 12px;
   width: 280px;
-  border: 1px solid #333;
+  border: 1px solid rgba(255,255,255,0.1);
   transition: 0.4s ease;
   font-family: 'Poppins', sans-serif;
 }
@@ -134,7 +141,9 @@ section {
 .card:hover {
   transform: translateY(-10px);
   border-color: #00d4ff;
-  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.25);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.4),
+    0 0 25px rgba(0, 212, 255, 0.5);
 }
 
 .card-btn {
@@ -147,15 +156,14 @@ section {
   border-radius: 6px;
   font-size: 14px;
   transition: 0.3s;
-  font-family: 'Poppins', sans-serif;
 }
 
 .card-btn:hover {
   background: #00d4ff;
-  color: #1e1e2f;
+  color: #000;
 }
 
-/* 6. Contact Form (Contact Page) */
+/* 6. Contact Form */
 form {
   display: flex;
   flex-direction: column;
@@ -163,25 +171,24 @@ form {
   max-width: 500px;
   margin: 40px auto;
   gap: 15px;
-  font-family: 'Poppins', sans-serif;
 }
 
 input, textarea {
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #444;
-  background: #272739;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(20,20,30,0.7);
   color: #fff;
   outline: none;
-  font-family: inherit;
 }
 
 input:focus, textarea:focus {
   border-color: #00d4ff;
 }
 
+/* Buttons */
 button {
-  background: #5a2a83; /* premium purple */
+  background: #5a2a83;
   color: white;
   padding: 15px;
   border: none;
@@ -189,11 +196,11 @@ button {
   font-weight: 700;
   cursor: pointer;
   transition: 0.3s;
-  font-family: 'Poppins', sans-serif;
 }
 
 button:hover {
   background: #7b3db5;
+  box-shadow: 0 0 20px rgba(123, 61, 181, 0.5);
 }
 
 /* 7. Buttons */
@@ -205,7 +212,6 @@ button:hover {
   display: inline-block;
   font-weight: 600;
   transition: 0.3s ease;
-  font-family: 'Poppins', sans-serif;
 }
 
 .primary {
@@ -214,8 +220,7 @@ button:hover {
 }
 
 .primary:hover {
-  background: #7b3db5;
-  box-shadow: 0 0 20px rgba(123, 61, 181, 0.4);
+  box-shadow: 0 0 20px rgba(123, 61, 181, 0.5);
 }
 
 .secondary {
@@ -227,14 +232,13 @@ button:hover {
   background: rgba(0, 212, 255, 0.1);
 }
 
-/* 8. Footer - Clean & Professional */
+/* 8. Footer */
 .footer {
-  background: #1e1e2f;
+  background: rgba(0,0,0,0.5);
   text-align: center;
   padding: 40px 0;
-  border-top: 1px solid #333;
+  border-top: 1px solid rgba(255,255,255,0.1);
   margin-top: 80px;
-  font-family: 'Poppins', sans-serif;
 }
 
 .footer p {
@@ -243,21 +247,25 @@ button:hover {
   margin: 0;
 }
 
-/* 9. Responsive Design */
+/* 9. Responsive */
 @media (max-width: 768px) {
   .navbar {
     padding: 0 20px;
   }
+
   .navbar ul {
-    display: none; 
+    display: none;
   }
+
   .hero-logo-text {
     font-size: 42px;
   }
+
   .cards {
     flex-direction: column;
     align-items: center;
   }
+
   .card {
     width: 90%;
   }
@@ -272,17 +280,6 @@ button:hover {
   flex-wrap: wrap;
 }
 
-/* Form */
-#contact-form {
-  flex: 1;
-  min-width: 300px;
-  max-width: 500px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-/* Contact Info */
 .contact-info {
   flex: 1;
   min-width: 250px;
@@ -304,7 +301,6 @@ button:hover {
   text-decoration: none;
   border-radius: 6px;
   margin-top: 5px;
-  font-family: 'Poppins', sans-serif;
 }
 
 .whatsapp-btn:hover {
